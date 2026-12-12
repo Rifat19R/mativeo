@@ -11,7 +11,7 @@ WORKDIR /home/user/app
 # CPU-only PyTorch keeps the image small. Override for testing: --build-arg TORCH_INDEX=https://pypi.org/simple
 ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
 COPY --chown=user requirements-deploy.txt .
-RUN pip install --user torch==2.15.0 --index-url ${TORCH_INDEX} \
+RUN pip install --user torch==2.13.0 --index-url ${TORCH_INDEX} \
     && pip install --user -r requirements-deploy.txt
 
 # Bake model weights into the image so visitors never wait for a download.

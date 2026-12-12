@@ -1,4 +1,4 @@
 # Installed automatically by the Hugging Face Space (Gradio SDK). Tested together on Python 3.12.
 # Light local gateway only: requirements-base.txt. Full local engines: see README.md.
-torch==2.15.0
+torch==2.13.0
 -r requirements-deploy.txt
