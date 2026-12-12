@@ -110,25 +110,43 @@ If Git asks for a password, use a GitHub personal access token, not your account
 
 **Check:** on GitHub, the **Actions** tab shows the `tests` workflow turning green within about 5 minutes.
 
-## 3. Hugging Face Space
+## 3. Hugging Face Space (free)
 
-1. On huggingface.co, go to **New Space**:
-   - **Space name:** `mativeo`
-   - **SDK:** Docker → Blank
-   - **Hardware:** CPU basic (free)
+1. Create the Space at huggingface.co/new-space:
+   - **Owner** your account, **Space name** `mativeo`
+   - **SDK:** **Gradio → Blank**
+   - **Hardware:** **ZeroGPU (Free)**
+   - **Storage Bucket:** off
    - **Visibility:** Public
 
-   Create it.
-2. Go to **Settings → Access Tokens → New token**. Choose type **Write** and copy the token. Never paste it into chat or code.
-3. In the GitHub repo, go to **Settings → Secrets and variables → Actions**:
-   - **Secrets** tab: add `HF_TOKEN` = the token.
-   - **Variables** tab: add `HF_SPACE` = `YOUR-HF-USERNAME/mativeo`.
-4. In GitHub, go to **Actions → deploy to Hugging Face Space → Run workflow**. From now on, every push to `main` that passes the tests deploys automatically.
-
-**Check:** the Space page shows **Building**, then **Running**. The first build takes about 10–15 minutes. Then, from WSL:
+   Create it. The header of `README.md` sets everything else on the first deploy.
+2. Go to huggingface.co → **Settings → Access Tokens → Create new token**. Choose type **Write** and copy the token. Never paste it into chat or code.
+3. Save the token and the Space name in GitHub, from the repository folder:
 
 ```bash
-python deploy/check_engines.py --url https://YOUR-HF-USERNAME-mativeo.hf.space
+gh secret set HF_TOKEN
+```
+
+Paste the token at the prompt with right-click or Ctrl+Shift+V, then press Enter.
+
+```bash
+gh variable set HF_SPACE --body "YOUR-HF-USERNAME/mativeo"
+```
+
+4. Deploy. Pushing to `main` runs the tests, then deploys. To deploy now:
+
+```bash
+gh workflow run "deploy to Hugging Face Space"
+```
+
+```bash
+gh run watch
+```
+
+**Check:** the Space page shows **Building**, then **Running**. The first build takes about 15–20 minutes. Then:
+
+```bash
+~/.venvs/mativeo/bin/python deploy/check_engines.py --url https://YOUR-HF-USERNAME-mativeo.hf.space
 ```
 
 All five lines must say `PASS`. This runs on Hugging Face's computer, not yours.
@@ -144,4 +162,5 @@ Send the Space URL (`https://YOUR-HF-USERNAME-mativeo.hf.space`). The portfolio'
 - **`port 8765 already in use`:** NEBwalk or an old MATIVEO is still running. Stop it with Ctrl+C.
 - **The Space is "Sleeping":** free Spaces sleep when unused. The first visitor wakes it, which takes about 30–60 s.
 - **The Space page shows `Invalid host header`:** in the Space, go to **Settings → Variables**, add `MATIVEO_ALLOWED_HOSTS` = `*.hf.space,*.huggingface.co`, then restart the Space.
+- **The Space shows a ZeroGPU or torch-version error in Logs:** send the last lines of the Space's **Logs** tab; the fix is a one-line change in `requirements.txt` or `README.md`.
 - **The Space build fails:** open the Space's **Logs** tab and send the last lines.

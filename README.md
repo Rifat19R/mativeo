@@ -3,8 +3,10 @@ title: MATIVEO
 emoji: ⚛️
 colorFrom: blue
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+python_version: "3.12"
 pinned: false
 short_description: Interactive computational materials & chemistry laboratory
 ---
@@ -69,7 +71,14 @@ python deploy/check_engines.py
 
 ## Deploy
 
-This repository is a Hugging Face Docker Space as it is: the `Dockerfile` and the header above are all Hugging Face needs. Pushing to GitHub `main` deploys the Space automatically through `.github/workflows/deploy-space.yml`, once the `HF_TOKEN` secret and the `HF_SPACE` variable are set. See [DEPLOY.md](DEPLOY.md).
+**Free Hugging Face Space (Gradio SDK, ZeroGPU):**
+- `app.py` serves the full MATIVEO app; the header above configures the Space.
+- Pushing to GitHub `main` deploys automatically through `.github/workflows/deploy-space.yml`, once the `HF_TOKEN` secret and the `HF_SPACE` variable are set.
+- MATIVEO computes on CPU only; the GPU is never used.
+
+**Docker** (paid Hugging Face Docker Space, Google Cloud Run or any server): the `Dockerfile` builds the same public demo on port 7860.
+
+See [DEPLOY.md](DEPLOY.md).
 
 ## Tests
 

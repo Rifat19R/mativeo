@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-base.txt
 rdkit>=2024.9
 pyscf>=2.7,<3
 geometric>=1.0,<2
