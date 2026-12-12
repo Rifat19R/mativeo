@@ -10,15 +10,31 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# Never run two deployments at once.
+concurrency:
+  group: deploy-space
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    # Deploy only tested pushes to main of this repository, never pull requests or forks.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-          ref: main
+          # Deploy exactly the commit that passed the tests.
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          persist-credentials: false
       - name: Push to the Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -26,4 +42,4 @@ jobs:
         run: |
           if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE" ]; then echo "Set HF_TOKEN (secret) and HF_SPACE (variable) first."; exit 1; fi
           HF_USER="${HF_SPACE%%/*}"
-          git push --force "https://${HF_USER}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
+          git push --force "https://${HF_USER}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:refs/heads/main

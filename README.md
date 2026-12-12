@@ -8,6 +8,7 @@ sdk_version: 6.33.0
 app_file: app.py
 python_version: "3.12"
 pinned: false
+license: mit
 short_description: Interactive computational materials & chemistry laboratory
 ---
 
@@ -22,6 +23,7 @@ Build structures, explore them in 3D, and run real calculations with RDKit, ASE,
 [![Live demo](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg)](https://rifatkh19r-mativeo.hf.space)
 [![tests](https://github.com/Rifat19R/mativeo/actions/workflows/tests.yml/badge.svg)](https://github.com/Rifat19R/mativeo/actions/workflows/tests.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2E7D6B)](LICENSE)
 
 **[Open the live demo →](https://rifatkh19r-mativeo.hf.space)**
 
@@ -174,6 +176,12 @@ These backend tests run in CI on every push. Browser tests (`tests/test_*browser
 | [Deployment](docs/deployment.md) | Hugging Face, Docker and troubleshooting |
 | [Data sources](docs/data-sources.md) · [Element-data licence](docs/element-data-license.md) | Origin and licences of bundled data |
 | [Release history](docs/history/release-history.md) | Earlier versions, design notes and audits |
+
+## License
+
+Released under the [MIT License](LICENSE). Bundled element data keep their own licence: see [docs/element-data-license.md](docs/element-data-license.md).
+
+Security problems: please report them privately as described in the [security policy](.github/SECURITY.md).
 
 ## Author
 
