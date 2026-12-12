@@ -1,4 +1,13 @@
-# Installed automatically by the Hugging Face Space (Gradio SDK). Tested together on Python 3.12.
-# Light local gateway only: requirements-base.txt. Full local engines: see README.md.
+# Installed automatically by the Hugging Face Space (Gradio SDK). Self-contained on purpose:
+# Hugging Face copies only this file into the build. Keep in sync with requirements-deploy.txt.
+# torch 2.13.0 is the newest version ZeroGPU accepts.
 torch==2.13.0
--r requirements-deploy.txt
+fastapi==0.168.0
+uvicorn==0.56.0
+httpx==0.29.0
+numpy==2.5.5
+pymatgen==2026.10.24
+ase==3.30.0
+rdkit==2026.9.3
+mace-torch==0.3.17
+chgnet==0.4.2
