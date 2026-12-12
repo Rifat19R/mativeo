@@ -1,0 +1,18 @@
+{
+  "executables": {
+    "qe": "/absolute/path/to/pw.x",
+    "xtb": "/absolute/path/to/xtb",
+    "lammps": "/absolute/path/to/lmp",
+    "orca": "/absolute/path/to/orca",
+    "vasp": "/absolute/path/to/vasp_std"
+  },
+  "qe_pseudos": {
+    "Si": "/absolute/path/to/Si.PBE.UPF",
+    "Cu": "/absolute/path/to/Cu.PBE.UPF"
+  },
+  "vasp_potcars": {
+    "Si": "/absolute/licensed/path/Si/POTCAR",
+    "Cu": "/absolute/licensed/path/Cu/POTCAR"
+  },
+  "mace_model": "/absolute/trusted/path/model.model"
+}

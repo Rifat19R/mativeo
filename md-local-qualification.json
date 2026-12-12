@@ -1,0 +1,72 @@
+{
+  "scope": "100-step NVE, 1 fs, 80 K, same explicit Ar LJ model and seed; not general MD validation",
+  "cases": [
+    {
+      "engine": "numpy-md",
+      "model": "cluster",
+      "status": "PASS",
+      "max_energy_change_eV_per_mobile_atom": 1.407516742046866e-08
+    },
+    {
+      "engine": "lammps",
+      "model": "cluster",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable lmp"
+      ]
+    },
+    {
+      "engine": "openmm",
+      "model": "cluster",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install openmm"
+      ]
+    },
+    {
+      "engine": "numpy-md",
+      "model": "bulk",
+      "status": "PASS",
+      "max_energy_change_eV_per_mobile_atom": 7.790013277997331e-09
+    },
+    {
+      "engine": "lammps",
+      "model": "bulk",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable lmp"
+      ]
+    },
+    {
+      "engine": "openmm",
+      "model": "bulk",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install openmm"
+      ]
+    },
+    {
+      "engine": "numpy-md",
+      "model": "surface",
+      "status": "PASS",
+      "max_energy_change_eV_per_mobile_atom": 1.5148934773279166e-08
+    },
+    {
+      "engine": "lammps",
+      "model": "surface",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable lmp"
+      ]
+    },
+    {
+      "engine": "openmm",
+      "model": "surface",
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install openmm"
+      ]
+    }
+  ],
+  "bounded_nve_reference_acceptance": "NOT QUALIFIED"
+}

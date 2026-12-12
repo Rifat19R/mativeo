@@ -1,0 +1,65 @@
+{
+  "release": "MATIVEO MLIP-MD",
+  "base": "MATIVEO-MD",
+  "scope": "MLIP-only new MD path; previous non-MLIP features preserved",
+  "DFT_calculations_executed": 0,
+  "MACE_actual_runs": 0,
+  "CHGNet_actual_runs": 0,
+  "actual_MLIP_runtime": "NOT QUALIFIED",
+  "physical_accuracy": "NOT QUALIFIED",
+  "UQ": "Uncalibrated force committee disagreement; no physical calibration",
+  "tests": {
+    "new_backend_groups": "10/10",
+    "new_browser_UI_groups": "6/6",
+    "legacy_MD_backend": "9/9",
+    "legacy_simulation_backend": "11/11",
+    "legacy_MD_browser": "9/9",
+    "observed_browser_JS_errors": 0
+  },
+  "new_browser_test_limit": "Fixture profile metadata, real availability check, no MLIP inference; injected HTML/mock storage",
+  "engine_availability": [
+    {
+      "id": "mace-md",
+      "name": "MACE MLMD",
+      "domain": "chemistry",
+      "tasks": [
+        "dynamics"
+      ],
+      "scope": "Local MACE checkpoint profile; molecular or periodic MD",
+      "available": false,
+      "missing": [
+        "Install mace",
+        "Install ASE",
+        "Register trusted local checkpoint profile in MATIVEO_ENGINE_CONFIG"
+      ],
+      "qualification": "Installation detected only; numerical qualification requires actual run.",
+      "profiles": []
+    },
+    {
+      "id": "chgnet-md",
+      "name": "CHGNet MLMD",
+      "domain": "materials",
+      "tasks": [
+        "dynamics"
+      ],
+      "scope": "Local CHGNet crystal checkpoint profile; periodic MD only",
+      "available": false,
+      "missing": [
+        "Install chgnet",
+        "Install ASE",
+        "Install pymatgen",
+        "Register trusted local checkpoint profile in MATIVEO_ENGINE_CONFIG"
+      ],
+      "qualification": "Installation detected only; numerical qualification requires actual run.",
+      "profiles": []
+    }
+  ],
+  "blockers": [
+    "ASE/MACE/CHGNet missing and installation failed",
+    "No trusted model checkpoints registered",
+    "CUDA and native HTTP not qualified",
+    "Full inherited curriculum and all legacy engines not rerun"
+  ],
+  "html_sha256": "a19982a25e0d53ab82083107d516a2685c215c6d74bc3cf789f3c8db7e744aec",
+  "full_production_acceptance": "NOT QUALIFIED"
+}

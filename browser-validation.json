@@ -1,0 +1,15 @@
+{
+  "launch": "native file",
+  "developer_links": 4,
+  "offline_error_visible": true,
+  "geometry_edit_flow": true,
+  "structure_json_export": true,
+  "workflow_dependency_validation": true,
+  "workflow_templates": 4,
+  "workflow_export": true,
+  "calculator_regression": true,
+  "existing_workbench_launches": 8,
+  "mobile_width": true,
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

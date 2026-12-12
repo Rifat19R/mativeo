@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+runs/
+.env
+engine-config.json
+engine-config.local.json
+*.local.json
+mativeo-runs/
+evidence/
+*.pyc
+.DS_Store

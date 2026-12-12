@@ -1,0 +1,35 @@
+/* Nonperiodic teaching geometries and molecular planning utilities. No electronic solver. */
+const MC=(()=>{
+ const r=deg=>deg*Math.PI/180;
+ const a=(s,p)=>({s,p});
+ const presets={
+ H2:{name:'Hydrogen',formula:'H2',atoms:[a('H',[0,0,-.37]),a('H',[0,0,.37])],bonds:[[0,1]]},
+ H2O:{name:'Water',formula:'H2O',atoms:[a('O',[0,0,0]),a('H',[.9572*Math.sin(r(52.26)),0,.9572*Math.cos(r(52.26))]),a('H',[-.9572*Math.sin(r(52.26)),0,.9572*Math.cos(r(52.26))])],bonds:[[0,1],[0,2]]},
+ CO2:{name:'Carbon dioxide',formula:'CO2',atoms:[a('C',[0,0,0]),a('O',[-1.16,0,0]),a('O',[1.16,0,0])],bonds:[[0,1],[0,2]]},
+ NH3:{name:'Ammonia',formula:'NH3',atoms:[a('N',[0,0,0]),...Array.from({length:3},(_,i)=>a('H',[.94*Math.cos(i*2*Math.PI/3),.94*Math.sin(i*2*Math.PI/3),-.38]))],bonds:[[0,1],[0,2],[0,3]]},
+ CH4:{name:'Methane',formula:'CH4',atoms:[a('C',[0,0,0]),...[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>a('H',p.map(x=>x*1.09/Math.sqrt(3))))],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+ };
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ function xyz(text,symbols){let lines=String(text).replace(/\r/g,'').split('\n');let n=Number(lines[0]?.trim());if(!/^\d+$/.test(lines[0]?.trim()||'')||n<1||n>500||lines.length<n+2)throw Error('XYZ must contain 1–500 atoms, a comment line, and one coordinate line per atom.');let atoms=lines.slice(2,n+2).map((line,i)=>{let x=line.trim().split(/\s+/),p=x.slice(1).map(Number);if(x.length!==4||!symbols.includes(x[0])||p.some(v=>!Number.isFinite(v)||Math.abs(v)>1e5))throw Error('Invalid atom line '+(i+1));return a(x[0],p)});if(lines.slice(n+2).some(x=>x.trim()))throw Error('Only a single XYZ frame is supported.');return {name:'Imported XYZ',atoms,bonds:[]}}
+ function distance(m,i,j){return Math.hypot(...m.atoms[i].p.map((x,k)=>x-m.atoms[j].p[k]))}
+ function angle(m,i,j,k){let u=m.atoms[i].p.map((x,l)=>x-m.atoms[j].p[l]),v=m.atoms[k].p.map((x,l)=>x-m.atoms[j].p[l]),d=Math.hypot(...u)*Math.hypot(...v);return d>1e-12?Math.acos(Math.max(-1,Math.min(1,u.reduce((s,x,l)=>s+x*v[l],0)/d)))*180/Math.PI:null}
+ function audit(m,charge,mult,elements){let issues=[],z=m.atoms.reduce((s,a)=>s+elements.find(e=>e.s===a.s).z,0);if(!Number.isInteger(charge)||Math.abs(charge)>100)issues.push('Enter integer charge from −100 to 100.');if(!Number.isInteger(mult)||mult<1||mult>101)issues.push('Enter positive integer multiplicity, up to 101.');let e=z-charge;if(Number.isInteger(charge)&&Number.isInteger(mult)&&(e<0||mult>e+1||(e-(mult-1))%2!==0))issues.push('Electron count and spin multiplicity are inconsistent.');return {electrons:e,issues}}
+ function toXYZ(m){return [m.atoms.length,'MATIVEO | Cartesian Å | '+(m.provenance?.state||'unvalidated geometry'),...m.atoms.map(a=>`${a.s} ${a.p.map(x=>x.toFixed(8)).join(' ')}`)].join('\n')+'\n'}
+ function formula(m){let c={};m.atoms.forEach(a=>c[a.s]=(c[a.s]||0)+1);let keys=Object.keys(c).sort();if(c.C)keys=['C',...(c.H?['H']:[]),...keys.filter(k=>k!=='C'&&k!=='H')];return keys.map(s=>s+(c[s]>1?c[s]:'')).join('')}
+ function energy(x,barrier,delta){return x<=.5?barrier*(3*(2*x)**2-2*(2*x)**3):barrier+(delta-barrier)*(3*(2*x-1)**2-2*(2*x-1)**3)}
+ // Edits move only the selected atom; no force-field or bond-order inference.
+ const sub=(a,b)=>a.map((x,i)=>x-b[i]), add=(a,b)=>a.map((x,i)=>x+b[i]), mul=(a,k)=>a.map(x=>x*k), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.hypot(...a), unit=a=>{let n=norm(a);if(n<1e-10)throw Error('Degenerate geometry: choose different atoms.');return mul(a,1/n)};
+ function validated(m,symbols){if(!m||!Array.isArray(m.atoms)||m.atoms.length<1||m.atoms.length>500)throw Error('Require 1–500 atoms.');let q=clone(m);q.name=String(q.name||'Molecule').slice(0,120);q.atoms.forEach(a=>{if(!symbols.includes(a.s)||!Array.isArray(a.p)||a.p.length!==3||a.p.some(x=>typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>1e5))throw Error('Invalid atom or coordinate.')});q.bonds=q.bonds||[];if(!Array.isArray(q.bonds)||q.bonds.some(b=>!Array.isArray(b)||b.length!==2||b.some(i=>!Number.isInteger(i)||i<0||i>=q.atoms.length)||b[0]===b[1]))throw Error('Invalid connectivity.');return q}
+ function edited(m){let q=clone(m);delete q.formula;q.provenance={state:'manually edited; unvalidated',parent:m.provenance?.state||'illustrative geometry'};return q}
+ function checkMove(q,i,p){if(!p.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e5))throw Error('Invalid Cartesian coordinate.');if(q.atoms.some((a,j)=>j!==i&&norm(sub(a.p,p))<.25))throw Error('Edit would overlap atoms (<0.25 Å).');q.atoms[i].p=p;return q}
+ function geometry(m,op,i,j,k,l,value){let q=edited(m);let ids=op==='distance'?[i,j]:op==='angle'?[i,j,k]:[i,j,k,l];if(ids.some(x=>!Number.isInteger(x)||!q.atoms[x])||new Set(ids).size!==ids.length)throw Error('Select distinct atoms.');if(!Number.isFinite(value))throw Error('Enter a finite value.');let a=q.atoms[i].p,b=q.atoms[j].p,u=sub(a,b);
+ if(op==='distance'){if(value<.25||value>50)throw Error('Distance must be 0.25–50 Å.');return checkMove(q,i,add(b,mul(unit(u),value)))}
+ let c=q.atoms[k].p,v=unit(sub(c,b));if(op==='angle'){if(value<0.1||value>180)throw Error('Angle must be 0.1–180°.');let w=sub(u,mul(v,dot(u,v)));if(norm(w)<1e-10){let axis=Math.abs(v[0])<.8?[1,0,0]:[0,1,0];w=cross(v,axis)}let t=r(value);return checkMove(q,i,add(b,mul(add(mul(v,Math.cos(t)),mul(unit(w),Math.sin(t))),norm(u))))}
+ if(op==='dihedral'){if(value< -180||value>180)throw Error('Dihedral must be −180–180°.');let current=dihedral(m,i,j,k,l);if(current===null)throw Error('Dihedral undefined for collinear atoms.');let t=r(current-value),rot=add(add(mul(u,Math.cos(t)),mul(cross(v,u),Math.sin(t))),mul(v,dot(v,u)*(1-Math.cos(t))));return checkMove(q,i,add(b,rot))}throw Error('Unknown geometry operation.')}
+ function dihedral(m,i,j,k,l){if(new Set([i,j,k,l]).size!==4)return null;let [a,b,c,d]=[i,j,k,l].map(x=>m.atoms[x].p),axis=sub(c,b);if(norm(axis)<1e-10)return null;let e=unit(axis),u=sub(a,b),v=sub(d,c),p=sub(u,mul(e,dot(u,e))),q=sub(v,mul(e,dot(v,e)));if(norm(p)<1e-10||norm(q)<1e-10)return null;return Math.atan2(dot(cross(p,q),e),dot(p,q))*180/Math.PI}
+ // Signed dihedral convention: rotating A positively around B→C decreases the reported angle.
+ function editCartesian(m,i,p){return checkMove(edited(m),i,p)}
+ function editAtom(m,op,i,s,p){let q=edited(m);delete q.topology;if(op==='replace'){q.atoms[i].s=s}else if(op==='add'){if(q.atoms.length>=500)throw Error('Atom limit reached.');checkMove({...q,atoms:[...q.atoms,{s,p}]},q.atoms.length,p);q.atoms.push({s,p})}else if(op==='remove'){if(q.atoms.length===1)throw Error('Keep at least one atom.');q.atoms.splice(i,1);q.bonds=q.bonds.filter(b=>!b.includes(i)).map(b=>b.map(x=>x>i?x-1:x))}return q}
+ for(const m of Object.values(presets)){m.provenance={state:'illustrative preset'};m.topology={charges:m.atoms.map(()=>0),bonds:m.bonds.map(([i,j])=>[i,j,m.formula==='CO2'?'DOUBLE':'SINGLE'])}}
+ return {presets,clone,xyz,distance,angle,audit,toXYZ,formula,energy,validated,geometry,dihedral,editCartesian,editAtom,edited};
+})();

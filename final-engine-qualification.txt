@@ -1,0 +1,14 @@
+rdkit CONFORMER CASE PASS
+pyscf UNAVAILABLE
+xtb UNAVAILABLE
+orca UNAVAILABLE
+openmm UNAVAILABLE
+ase UNAVAILABLE
+pymatgen UNAVAILABLE
+qe UNAVAILABLE
+chgnet UNAVAILABLE
+mace UNAVAILABLE
+lammps UNAVAILABLE
+vasp UNAVAILABLE
+Full acceptance: NOT QUALIFIED. See qualification-local.json.
+qualification exit code: 2

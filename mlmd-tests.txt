@@ -1,0 +1,15 @@
+test_contract (__main__.MLMD.test_contract) ... ok
+test_disagreement (__main__.MLMD.test_disagreement) ... ok
+test_gate_at_unsampled_step (__main__.MLMD.test_gate_at_unsampled_step) ... ok
+test_gateway_missing_config (__main__.MLMD.test_gateway_missing_config) ... ok
+test_integration_and_relax (__main__.MLMD.test_integration_and_relax) ... ok
+test_nonfinite (__main__.MLMD.test_nonfinite) ... ok
+test_periodic_cell (__main__.MLMD.test_periodic_cell) ... ok
+test_profile_compatibility (__main__.MLMD.test_profile_compatibility) ... ok
+test_single_model (__main__.MLMD.test_single_model) ... ok
+test_threshold_stop (__main__.MLMD.test_threshold_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.032s
+
+OK

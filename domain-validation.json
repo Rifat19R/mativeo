@@ -1,0 +1,16 @@
+{
+  "launch": "native file",
+  "initial_selector": true,
+  "chemistry_geometry": true,
+  "xyz_import": true,
+  "xyz_export": true,
+  "reaction_graph": true,
+  "chemistry_workflow": true,
+  "materials_periodic_table": true,
+  "reversible_switch_and_state": true,
+  "theme_and_home": true,
+  "mobile_no_overflow": true,
+  "developer_links": 4,
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

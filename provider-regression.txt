@@ -1,0 +1,2 @@
+HTTP navigation blocked; using injected HTML with explicit test-only protocol bypass.
+PASS: mocked provider response → viewer → edit → reference-only properties → workflow; no live API

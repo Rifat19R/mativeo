@@ -1,0 +1,14 @@
+{
+  "real_molecular_MD": true,
+  "linked_trajectory_plot": true,
+  "playback": true,
+  "trajectory_download": true,
+  "lammps_default_and_fail_closed": true,
+  "surface_md": true,
+  "offline_xyz_import_no_fake_properties": true,
+  "malformed_xyz_rejected": true,
+  "mobile_dialog": true,
+  "transport": "Injected HTML + mock storage; real TestClient and real subprocess; native socket not tested",
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

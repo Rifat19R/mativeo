@@ -1,0 +1,39 @@
+=== test_calculation.js
+{"valid":9,"invalid":14,"result":"PASS"}
+=== test_workbench_models.js
+{
+  crystal_prototype_analytic_cases: 6,
+  slab_analytic_cases: 81,
+  export_geometry_assertions: 3,
+  parser_assertions: 8,
+  physics_model_assertions: 6
+}
+=== test_atlas_models.js
+{
+  "element_identity_and_shell_count": 118,
+  "property_unit_and_missing_checks": 4,
+  "statistics_checks": 5,
+  "ternary_hull_checks": 3,
+  "lower_supporting_faces_checked": 4,
+  "chemical_potential_domains": "feasible and infeasible; every vertex satisfies constraints",
+  "csv_acceptance_and_rejection": 4
+}
+=== test_v10_models.js
+{
+  repeat_cases: 60,
+  plane_clip_cases: 45,
+  slab_cases: 45,
+  invalid_cases: 8
+}
+=== tests/test_chemistry_model.js
+{"checks":30,"passed":30}
+=== tests/test_final_geometry.js
+{"checks":42,"passed":42}
+=== tests/test_research_model.js
+{
+  "prototype_edit_cases": 6,
+  "formula_cases": 2,
+  "invalid_geometry_cases": 4,
+  "workflow_templates": 4,
+  "missing_configuration_and_broken_dependencies": 4
+}

@@ -1,0 +1,7 @@
+{
+  "crystal_prototype_analytic_cases": 6,
+  "slab_analytic_cases": 81,
+  "export_geometry_assertions": 3,
+  "parser_assertions": 8,
+  "physics_model_assertions": 6
+}

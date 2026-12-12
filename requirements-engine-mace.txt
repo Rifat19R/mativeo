@@ -1,0 +1,2 @@
+-r requirements-engine-materials.txt
+mace-torch>=0.3,<1

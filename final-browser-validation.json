@@ -1,0 +1,14 @@
+{
+  "measure_highlight_without_coordinate_mutation": true,
+  "edit_geometry_updates_structure_and_measure": true,
+  "angle_edit_undo": true,
+  "blank_rejection": true,
+  "initial_optimized_comparison": true,
+  "real_edited_geometry_optimization_handoff": true,
+  "real_scan_plot": true,
+  "guided_plan_and_unavailable_engine_handoff": true,
+  "dark_and_mobile": true,
+  "transport": "Injected HTML and mock storage; test-only fetch bridge \u2192 real FastAPI TestClient \u2192 real RDKit worker; native navigation blocked, no network socket qualification",
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

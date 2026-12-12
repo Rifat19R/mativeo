@@ -1,0 +1,108 @@
+{
+  "full_scientific_acceptance": "NOT QUALIFIED",
+  "engines": [
+    {
+      "engine": "rdkit",
+      "availability": true,
+      "status": "CONFORMER CASE PASS",
+      "job_id": "1a1f97e9e3824979b8f20a22e053d413",
+      "result_sha256": "f6f410aaea3d7747893e495c4951d707783102a8b0cdb6b9ae18fad4ba08e549",
+      "energy": -1.3368570639146022,
+      "unit": "kcal/mol"
+    },
+    {
+      "engine": "pyscf",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install pyscf"
+      ]
+    },
+    {
+      "engine": "xtb",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable xtb"
+      ]
+    },
+    {
+      "engine": "orca",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable orca"
+      ]
+    },
+    {
+      "engine": "openmm",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install openmm"
+      ]
+    },
+    {
+      "engine": "ase",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install ase"
+      ]
+    },
+    {
+      "engine": "pymatgen",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install pymatgen"
+      ]
+    },
+    {
+      "engine": "qe",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable pw.x",
+        "Configure element \u2192 PBE UPF paths"
+      ]
+    },
+    {
+      "engine": "chgnet",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install chgnet",
+        "Install pymatgen"
+      ]
+    },
+    {
+      "engine": "mace",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install mace",
+        "Install ASE",
+        "Configure trusted local model checkpoint"
+      ]
+    },
+    {
+      "engine": "lammps",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Configure executable lmp"
+      ]
+    },
+    {
+      "engine": "vasp",
+      "availability": false,
+      "status": "UNAVAILABLE",
+      "reason": [
+        "Install pymatgen",
+        "Configure executable vasp_std",
+        "Configure licensed element \u2192 PBE POTCAR paths"
+      ]
+    }
+  ]
+}

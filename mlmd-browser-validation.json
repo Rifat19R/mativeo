@@ -1,0 +1,11 @@
+{
+  "real_unavailable_gateway_blocks_run": true,
+  "committee_explicit_threshold_and_scope": true,
+  "payload_only_no_execution": true,
+  "single_model_acknowledgement": true,
+  "chgnet_periodic_profile": true,
+  "mobile_layout": true,
+  "page_errors": [],
+  "transport": "Injected HTML and fixture metadata; no MLIP engine execution",
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+runs
+mativeo-runs
+evidence
+engine-config.local.json
+*.local.json
+tests

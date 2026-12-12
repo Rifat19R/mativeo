@@ -1,0 +1,2 @@
+-r requirements-geometry.txt
+ase>=3.24,<4

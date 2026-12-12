@@ -1,0 +1,24 @@
+{
+  "landing_legend": [
+    "edu",
+    "database",
+    "computed",
+    "unverified"
+  ],
+  "utilities_menu": true,
+  "workbench_provenance": {
+    "structure": "edu",
+    "thermo": "edu",
+    "elements": "database",
+    "data": "database",
+    "workflow": "plan"
+  },
+  "molecule_provenance_tracks_edits": true,
+  "no_hidden_attribute_leaks": true,
+  "body_bg_dark": "rgb(13, 19, 24)",
+  "body_bg_light": "rgb(245, 247, 249)",
+  "mobile_no_overflow": true,
+  "developer_links": 4,
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

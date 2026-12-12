@@ -1,0 +1,14 @@
+{
+  "domain_scoped_engine_picker": true,
+  "real_rdkit_browser_to_result": true,
+  "computed_provenance_badge": true,
+  "actual_result_download": true,
+  "molecular_handoff": true,
+  "missing_engine_disabled": true,
+  "domain_isolation": true,
+  "dark_mobile": true,
+  "developer_links": 4,
+  "transport": "Injected HTML and mock storage; test-only fetch bridge \u2192 real FastAPI TestClient \u2192 real RDKit worker; native navigation blocked, no network socket qualification",
+  "page_errors": [],
+  "html_sha256": "ef564327d75a78f94c26be67647922a4953c8d115d4fbfee5e9b1021e34e4428"
+}

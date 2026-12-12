@@ -1,0 +1,6 @@
+{
+  "engine":"chgnet-md", "task":"dynamics", "model":"periodic", "profile":"chgnet-local",
+  "structure":{"B":[[0,2.715,2.715],[2.715,0,2.715],[2.715,2.715,0]],"sites":[{"s":"Si","f":[0,0,0]},{"s":"Si","f":[0.25,0.25,0.25]}]},
+  "ack_scope":true, "ack_no_uq":true, "device":"cpu", "threads":1, "optimize":false,
+  "ensemble":"NVE", "temperature":100, "steps":20, "stride":5, "dt":0.25, "seed":42
+}

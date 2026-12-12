@@ -1,0 +1,2 @@
+-r requirements.txt
+pymatgen>=2024.10,<2027

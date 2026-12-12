@@ -1,0 +1,1 @@
+Generated example inputs; **not executed in this environment**. From a case folder run `lmp -in lammps.in` using your local installed LAMMPS. Compare with the corresponding NumPy case or run `python qualify_md.py` from the project root. The models are illustrative shifted-LJ Ar, not real chemical systems.

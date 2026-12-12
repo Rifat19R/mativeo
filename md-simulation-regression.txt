@@ -1,0 +1,18 @@
+test_all_input_contracts (__main__.TestSimulation.test_all_input_contracts) ... ok
+test_bad_inputs (__main__.TestSimulation.test_bad_inputs) ... ok
+test_config_failure_status (__main__.TestSimulation.test_config_failure_status) ... ok
+test_edited_water_and_scan (__main__.TestSimulation.test_edited_water_and_scan) ... ok
+test_local_guard (__main__.TestSimulation.test_local_guard) ... ok
+test_missing_engine (__main__.TestSimulation.test_missing_engine) ... ok
+test_parsing (__main__.TestSimulation.test_parsing) ... ok
+test_periodic_self_image_and_invalid_topology (__main__.TestSimulation.test_periodic_self_image_and_invalid_topology) ... ok
+test_rdkit_uff_and_failure (__main__.TestSimulation.test_rdkit_uff_and_failure) ... ok
+test_real_rdkit (__main__.TestSimulation.test_real_rdkit) ... ok
+test_registry (__main__.TestSimulation.test_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.900s
+
+OK
+ACTUAL RDKit rigid scan [{'distance_A': 0.8, 'energy_kcal_mol': 27.374101411159323}, {'distance_A': 0.9750000000000001, 'energy_kcal_mol': 3.3531579048612934}, {'distance_A': 1.15, 'energy_kcal_mol': 15.315859008082047}, {'distance_A': 1.325, 'energy_kcal_mol': 42.704584644406005}, {'distance_A': 1.5, 'energy_kcal_mol': 94.74655754476127}]
+ACTUAL RDKit MMFF94 ethanol 5.633024935149597 -1.3368570639146022 2025.09.4
