@@ -166,6 +166,10 @@ These backend tests run in CI on every push. Browser tests (`tests/test_*browser
   - visitors see only their own jobs, and old runs are deleted automatically.
 - **Inputs.** File paths, scripts and executables are never accepted from the browser.
 
+## Privacy
+
+The public demo counts page views and which engine each calculation used, with [GoatCounter](https://www.goatcounter.com): no cookies, no IP addresses stored, no structures, inputs or results. Counting runs only on `*.hf.space`; local and offline use send nothing. See [`source/analytics.js`](source/analytics.js).
+
 ## Documentation
 
 | Guide | Contents |
