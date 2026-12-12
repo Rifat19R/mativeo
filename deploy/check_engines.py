@@ -27,6 +27,10 @@ def main():
         status = c.get('/api/status').json()
     except httpx.HTTPError as e:
         sys.exit(f'Server not reachable at {a.url}: {e}\nStart it first: python server.py')
+    except ValueError:
+        sys.exit(f'{a.url} answered with a web page, not MATIVEO data.\n'
+                 'The Space is probably still building, starting or asleep: open it in a browser, '
+                 'wait until it shows "Running", then run this check again.')
     print(f"Server: {a.url}  public_demo={status.get('public_demo', False)}")
     ready = {e['id']: e for e in c.get('/api/simulation/engines').json()['engines']}
     print('Engines ready:', ', '.join(k for k, e in ready.items() if e['available']) or 'none')
