@@ -27,7 +27,7 @@ command -v lmp
 
 Alternatively install a supported LAMMPS distribution and configure the actual executable path. No executable is bundled. If the executable is not called `lmp`, create a local `engine-config.json` containing, for example, `{"executables":{"lammps":"/usr/bin/lmp"}}` with the actual path, then `export MATIVEO_ENGINE_CONFIG="$PWD/engine-config.json"` before starting the server. Existing engine configurations can be retained. Do not put secrets or proprietary engine files in public project files.
 
-Optional OpenMM in the same virtual environment: `python -m pip install openmm` (or use an independently tested compatible environment). Restart the server or refresh detection. LAMMPS and OpenMM are not installed or execution-qualified in the build environment. No automatic substitute is used. Choose NumPy reference MD explicitly if desired. Run `python qualify_md.py` locally to perform three bounded NVE comparison cases per LJ engine. Its nonzero exit status when an engine is unavailable is intentional. Passing these short NVE cases does not qualify all temperatures, timesteps, ensembles, force fields or engine versions. NVT/Langevin still needs its own statistical validation.
+Optional OpenMM in the same virtual environment: `python -m pip install openmm` (or use an independently tested compatible environment). Restart the server or refresh detection. LAMMPS and OpenMM are not installed or execution-qualified in the build environment. No automatic substitute is used. Choose NumPy reference MD explicitly if desired. Run `python scripts/qualify_md.py` locally to perform three bounded NVE comparison cases per LJ engine. Its nonzero exit status when an engine is unavailable is intentional. Passing these short NVE cases does not qualify all temperatures, timesteps, ensembles, force fields or engine versions. NVT/Langevin still needs its own statistical validation.
 
 ## Model contract
 
@@ -62,6 +62,6 @@ General water, biomolecular, polymer, electrolyte, catalytic and reactive MD req
 - `md-local-qualification.json` — actual NumPy cases passed; LAMMPS/OpenMM unavailable, full comparison not qualified.
 - `evidence/md-real/` — four actual small NVE computations and raw trajectory/observable results.
 
-See `MD-AUDIT.md` for identified defects, corrections and remaining boundaries. Do not treat previous release reports as current acceptance for the new engines. Current status is `release-status.json`.
+See `history/md-audit.md` for identified defects, corrections and remaining boundaries. Do not treat previous release reports as current acceptance for the new engines. Current status is `release-status.json`.
 
 References: https://docs.lammps.org/fix_nve.html ; https://docs.lammps.org/fix_langevin.html ; https://docs.lammps.org/dump.html ; https://docs.lammps.org/compute_msd.html ; https://docs.openmm.org/latest/userguide/theory/04_integrators.html .

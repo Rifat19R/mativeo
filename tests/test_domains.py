@@ -26,4 +26,4 @@ with sync_playwright() as pw:
  p.set_viewport_size({'width':390,'height':844});p.locator('#mvDomainSelect').select_option('choose');assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');p.screenshot(path=str(r/'previews/mobile-selection.png'));p.locator('[data-domain=chemistry]').click();p.locator('[data-chem=molecule]').click();assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');checks['mobile_no_overflow']=True
  assert p.locator('.mv-dev-links a').count()==4;checks['developer_links']=4
  b.close()
-checks['page_errors']=errors;assert not errors,errors;checks['html_sha256']=hashlib.sha256((r/'index.html').read_bytes()).hexdigest();(r/'domain-validation.json').write_text(json.dumps(checks,indent=2));print(checks)
+checks['page_errors']=errors;assert not errors,errors;checks['html_sha256']=hashlib.sha256((r/'index.html').read_bytes()).hexdigest();(r/'docs'/'validation'/'domain-validation.json').write_text(json.dumps(checks,indent=2));print(checks)

@@ -1,4 +1,4 @@
-> Historical base-release content. For the current MD extension and engine availability, see [MD-README.md](MD-README.md) and [MD-AUDIT.md](MD-AUDIT.md).
+> Historical base-release content. For the current MD extension and engine availability, see [molecular-dynamics.md](molecular-dynamics.md) and [history/md-audit.md](history/md-audit.md).
 
 # MATIVEO Final | Local engine integration
 
@@ -25,17 +25,17 @@ Stop the gateway before changing dependencies. Install each group separately and
 ```bash
 # Chemistry: initially RDKit only, then the quantum stack.
 python -m pip install rdkit
-python -m pip install -r requirements-engine-chemistry.txt
+python -m pip install -r requirements/chemistry.txt
 # Materials geometry and ASE
-python -m pip install -r requirements-engine-materials.txt
+python -m pip install -r requirements/materials.txt
 # Optional pretrained models (heavy dependencies; install individually)
-python -m pip install -r requirements-engine-chgnet.txt
-python -m pip install -r requirements-engine-mace.txt
+python -m pip install -r requirements/chgnet.txt
+python -m pip install -r requirements/mace.txt
 ```
 
 Use your existing QE, xTB and LAMMPS binaries or install from the upstream instructions. ORCA and VASP must come from your own authorized installation under applicable licenses. Do not redistribute their software or POTCARs. CHGNet loads its packaged default pretrained checkpoint; MACE requires an administrator-supplied trusted local checkpoint. Check model licensing and training domain before use. Never load an untrusted PyTorch checkpoint.
 
-Copy `engine-config.example.json` to `engine-config.local.json`; remove entries for unavailable engines and replace remaining placeholders with **absolute paths**. For example, if pw.x is on PATH, omit the `qe` entry under `executables` and provide only the UPF mapping. The server will not download potentials or checkpoints. Use a compatible PBE pseudopotential set, correct elemental mapping and validated cutoffs. Example entries are placeholders, not files. QE uses explicit scalar-relativistic/nonmagnetic settings only as appropriate for the chosen potential; spin/SOC and magnetic systems are outside the adapter scope. VASP requires separately licensed elemental PBE POTCARs. xTB and ORCA also depend on their normal program-specific runtime environment (e.g. data paths and MPI where relevant).
+Copy `examples/engine-config.example.json` to `engine-config.local.json`; remove entries for unavailable engines and replace remaining placeholders with **absolute paths**. For example, if pw.x is on PATH, omit the `qe` entry under `executables` and provide only the UPF mapping. The server will not download potentials or checkpoints. Use a compatible PBE pseudopotential set, correct elemental mapping and validated cutoffs. Example entries are placeholders, not files. QE uses explicit scalar-relativistic/nonmagnetic settings only as appropriate for the chosen potential; spin/SOC and magnetic systems are outside the adapter scope. VASP requires separately licensed elemental PBE POTCARs. xTB and ORCA also depend on their normal program-specific runtime environment (e.g. data paths and MPI where relevant).
 
 ```bash
 export MATIVEO_ENGINE_CONFIG="$(realpath engine-config.local.json)"
@@ -71,7 +71,7 @@ The gateway accepts typed, bounded inputs; it does not accept arbitrary scripts,
 
 ```bash
 python tests/test_simulation.py
-python qualify_engines.py
+python scripts/qualify_engines.py
 ```
 
 The first command includes negative tests and runs RDKit if installed. A missing engine is NOT a numerical PASS. The second command runs bounded real examples for all detected engines, records per-engine evidence, and exits nonzero if any engine is unavailable, fails, or lacks an independent reference benchmark. See `qualification-local.json`; results remain in `runs/` (or `MATIVEO_RUNS`). For QE, VASP and model predictions, a finite converged result is only a smoke test; provide an independent reference with identical method/model, structure, pseudopotentials and settings before a scientific acceptance decision. The script intentionally does not certify those engines from a finite number alone. Do not run this suite while an application job is active.

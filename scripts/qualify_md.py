@@ -1,8 +1,11 @@
 """Local MD smoke/reference qualification. Missing engines are NOT passes.
 Run from package root with the intended Python environment and LAMMPS executable.
 """
-import json,sys,tempfile,time
+import json,tempfile,time
+import sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # run from anywhere: python scripts/<name>.py
 import numpy as np
 from fastapi.testclient import TestClient
 from server import app
@@ -10,7 +13,7 @@ from simulation import gateway
 from simulation.core import availability
 H={'X-Mativeo-Local':'1'}
 report={'scope':'100-step NVE, 1 fs, 80 K, same explicit Ar LJ model and seed; not general MD validation','cases':[]}
-out=Path('md-local-qualification.json').resolve()
+out=ROOT/'docs'/'validation'/'md-local-qualification.json'
 with tempfile.TemporaryDirectory() as t:
  gateway.RUNS=Path(t);gateway.JOBS.clear();client=TestClient(app)
  def run(engine,model):

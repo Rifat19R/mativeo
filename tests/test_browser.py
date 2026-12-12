@@ -30,4 +30,4 @@ with sync_playwright() as pw:
  checks['existing_workbench_launches']=8
  p.locator('#mvToolSelect').select_option('workflow');p.set_viewport_size({'width':390,'height':844});assert p.locator('#wbDialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1');p.screenshot(path=str(r/'previews/workflow-mobile.png'));checks['mobile_width']=True
  b.close()
-checks['page_errors']=errors;assert not errors,errors;checks['html_sha256']=hashlib.sha256((r/'index.html').read_bytes()).hexdigest();(r/'browser-validation.json').write_text(json.dumps(checks,indent=2));print(checks,flush=True)
+checks['page_errors']=errors;assert not errors,errors;checks['html_sha256']=hashlib.sha256((r/'index.html').read_bytes()).hexdigest();(r/'docs'/'validation'/'browser-validation.json').write_text(json.dumps(checks,indent=2));print(checks,flush=True)

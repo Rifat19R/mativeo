@@ -1,8 +1,8 @@
-> Historical base-release content. For the current MD extension and engine availability, see [MD-README.md](MD-README.md) and [MD-AUDIT.md](MD-AUDIT.md).
+> Historical base-release content. For the current MD extension and engine availability, see [../molecular-dynamics.md](../molecular-dynamics.md) and [md-audit.md](md-audit.md).
 
 # MATIVEO Final — current coverage
 
-See FINAL-AUDIT.md for current corrections, test evidence and limitations. The following sections are historical scope notes, not a fresh acceptance claim.
+See final-audit.md for current corrections, test evidence and limitations. The following sections are historical scope notes, not a fresh acceptance claim.
 
 # MATIVEO 11 — approved scope / evidence
 
@@ -30,7 +30,7 @@ A plan can pass structural validation while still being scientifically wrong. Al
 
 
 ## v13 execution gateway
-See ENGINE-SETUP.md for per-engine scope and release-status.json for evidence. RDKit real computation tested; other 11 adapters implementation only. No full workflow execution, arbitrary inputs, GPU/HPC, general MD force fields, or scientific certification.
+See ../engine-setup.md for per-engine scope and release-status.json for evidence. RDKit real computation tested; other 11 adapters implementation only. No full workflow execution, arbitrary inputs, GPU/HPC, general MD force fields, or scientific certification.
 
 ## Final correction
 Separate geometry measurement and editing; explicit-topology RDKit optimization and rigid distance scans; guided planning and single-job handoff; backend and UI reliability corrections. No new engines or live database capabilities.

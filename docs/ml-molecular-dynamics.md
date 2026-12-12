@@ -10,9 +10,9 @@ Use the existing compatible ML environment or create an isolated virtual environ
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pip install -r requirements-engine-mace.txt
+python -m pip install -r requirements/mace.txt
 # Optional, only if you need crystalline materials:
-python -m pip install -r requirements-engine-chgnet.txt
+python -m pip install -r requirements/chgnet.txt
 ```
 
 Obtain the intended checkpoint from its official source or your own independently trained models. Verify model provenance, license and target/head. PyTorch checkpoints may execute code during deserialization; only register trusted local files. Do not expose the server publicly. Checkpoint redistribution/commercial use is not granted by this software.
@@ -22,11 +22,11 @@ Obtain the intended checkpoint from its official source or your own independentl
 Replace the checkpoint path below with your own trusted, licensed OFF23 checkpoint (small, medium or large). Neutral closed-shell nonreactive molecular use only. Element support does not establish chemical applicability. Use the same model settings across a study.
 
 ```bash
-python register_mlmd.py --id off23-local --engine mace-md \
+python scripts/register_mlmd.py --id off23-local --engine mace-md \
   --family mace-off23 --domain molecule --elements H C N O F P S Cl Br I \
   --checkpoint /absolute/path/to/your-off23.model --trusted-and-licensed
 export MATIVEO_ENGINE_CONFIG="$PWD/engine-config.json"
-python qualify_mlmd.py examples/mlmd-water.json
+python scripts/qualify_mlmd.py examples/mlmd-water.json
 python server.py
 ```
 
@@ -37,7 +37,7 @@ Open http://127.0.0.1:8765 → Computational Chemistry → Molecular dynamics �
 Supply 2–4 distinct checkpoints from independently trained models targeting the same reference energies/forces, units and head. A checkpoint's size or family name does not prove independence or target compatibility. Do not call OFF-small/medium/large a calibrated committee simply because the files differ; do not pool CHGNet and MACE forces or energies. Register using the following command only after verifying the training evidence:
 
 ```bash
-python register_mlmd.py --id organic-committee --engine mace-md \
+python scripts/register_mlmd.py --id organic-committee --engine mace-md \
   --family mace-custom --domain molecule --elements H C N O \
   --checkpoint /absolute/path/seed1.model /absolute/path/seed2.model /absolute/path/seed3.model \
   --training-reference 'YOUR actual common training reference and head' \
@@ -55,10 +55,10 @@ Standard energy/force MACE checkpoint profiles support OFF23 (molecules), MP/MPA
 For CHGNet register a trusted local float32 checkpoint supported by `CHGNet.from_file`:
 
 ```bash
-python register_mlmd.py --id chgnet-local --engine chgnet-md \
+python scripts/register_mlmd.py --id chgnet-local --engine chgnet-md \
   --family chgnet --domain periodic --elements Si \
   --checkpoint /absolute/path/to/chgnet-checkpoint.pth.tar --trusted-and-licensed
-python qualify_mlmd.py examples/mlmd-silicon.json
+python scripts/qualify_mlmd.py examples/mlmd-silicon.json
 ```
 
 Use Materials Science → Material Designer (select/build a periodic structure) → Molecular dynamics → Current Material Designer structure → CHGNet MLMD or MACE MLMD. CHGNet uses ASE calculator total energy (eV) and forces (eV/Å); no extra per-atom multiplication. No claim of transferability to isolated molecules or real surface chemistry. Use separate profiles for distinct targets. Register actual supported elements; the silicon example declares only Si on purpose.

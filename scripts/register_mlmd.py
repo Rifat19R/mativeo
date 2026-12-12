@@ -1,6 +1,9 @@
 """Register trusted LOCAL checkpoints. Does not load or download model files."""
 import argparse,json,os
+import sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # run from anywhere: python scripts/<name>.py
 from simulation.core import sha
 from simulation.mlmd import profiles
 p=argparse.ArgumentParser(description=__doc__)

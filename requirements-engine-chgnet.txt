@@ -1,2 +1,0 @@
--r requirements-engine-materials.txt
-chgnet>=0.3,<1

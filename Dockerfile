@@ -10,7 +10,7 @@ WORKDIR /home/user/app
 
 # CPU-only PyTorch keeps the image small. Override for testing: --build-arg TORCH_INDEX=https://pypi.org/simple
 ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
-COPY --chown=user requirements-deploy.txt .
+COPY --chown=user requirements/deploy.txt requirements-deploy.txt
 RUN pip install --user torch==2.13.0 --index-url ${TORCH_INDEX} \
     && pip install --user -r requirements-deploy.txt
 

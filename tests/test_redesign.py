@@ -52,4 +52,4 @@ with sync_playwright() as pw:
     b.close()
 assert not errors, errors
 checks.update(page_errors=errors, html_sha256=hashlib.sha256((r / 'index.html').read_bytes()).hexdigest())
-(r / 'redesign-validation.json').write_text(json.dumps(checks, indent=2)); print(checks)
+(r/'docs'/'validation'/'redesign-validation.json').write_text(json.dumps(checks, indent=2)); print(checks)

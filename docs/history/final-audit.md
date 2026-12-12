@@ -1,4 +1,4 @@
-> Historical base-release content. For the current MD extension and engine availability, see [MD-README.md](MD-README.md) and [MD-AUDIT.md](MD-AUDIT.md).
+> Historical base-release content. For the current MD extension and engine availability, see [../molecular-dynamics.md](../molecular-dynamics.md) and [md-audit.md](md-audit.md).
 
 # MATIVEO Final — correction release and scope freeze
 

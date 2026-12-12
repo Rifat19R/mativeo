@@ -1,5 +1,5 @@
 from pathlib import Path
-r=Path(__file__).resolve().parent;s=r/'source'
+r=Path(__file__).resolve().parents[1];s=r/'source'
 b=(s/'base-v5.html').read_text()
 # Minimal projection patch: pan applies to the legacy crystal canvas and its hit coordinates.
 old='return {x:W/2+X*scale,y:H/2-Y*scale,z:D}'

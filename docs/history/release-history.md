@@ -1,22 +1,22 @@
 # MATIVEO — design-system frontend
 
-Current frontend: see [REDESIGN.md](REDESIGN.md) for the design system, change log, validation and limitations. Build with `python build.py` (edit `source/`, not `index.html`). Scientific scope and engine status below are unchanged.
+Current frontend: see [redesign.md](redesign.md) for the design system, change log, validation and limitations. Build with `python scripts/build.py` (edit `source/`, not `index.html`). Scientific scope and engine status below are unchanged.
 
 ---
 
 # MLIP Molecular Dynamics update
 
-See [MLMD-README.md](MLMD-README.md) for new MACE/CHGNet MD, model registration, uncertainty and local qualification. Actual MACE/CHGNet execution remains unverified. Existing instructions below are inherited from MATIVEO-MD.
+See [../ml-molecular-dynamics.md](../ml-molecular-dynamics.md) for new MACE/CHGNet MD, model registration, uncertainty and local qualification. Actual MACE/CHGNet execution remains unverified. Existing instructions below are inherited from MATIVEO-MD.
 
 # MATIVEO — Molecular Dynamics edition
 
-**Current release:** [MD-README.md](MD-README.md) · [MD-AUDIT.md](MD-AUDIT.md) · [release-status.json](release-status.json). Targeted tests passed; LAMMPS and OpenMM runtime qualification remains pending. Start `python server.py` and use Molecular dynamics from either scientific workspace. Offline HTML can view ordinary XYZ trajectories.
+**Current release:** [../molecular-dynamics.md](../molecular-dynamics.md) · [md-audit.md](md-audit.md) · [release-status.json](../validation/release-status.json). Targeted tests passed; LAMMPS and OpenMM runtime qualification remains pending. Start `python server.py` and use Molecular dynamics from either scientific workspace. Offline HTML can view ordinary XYZ trajectories.
 
 ---
 
 # Historical MATIVEO Final documentation
 
-**Targeted correction tests passed. Full production and scientific acceptance remain NOT QUALIFIED.** See [FINAL-AUDIT.md](FINAL-AUDIT.md), [release-status.json](release-status.json) and [ENGINE-SETUP.md](ENGINE-SETUP.md).
+**Targeted correction tests passed. Full production and scientific acceptance remain NOT QUALIFIED.** See [final-audit.md](final-audit.md), [release-status.json](../validation/release-status.json) and [../engine-setup.md](../engine-setup.md).
 
 ## Start here
 
@@ -30,7 +30,7 @@ python -m pip install -r requirements.txt rdkit
 python server.py
 ```
 
-Open http://127.0.0.1:8765. Do not expose the service to public internet. See ENGINE-SETUP for optional engines and operator configuration; do not install all engines in an existing research environment blindly.
+Open http://127.0.0.1:8765. Do not expose the service to public internet. See ../engine-setup.md for optional engines and operator configuration; do not install all engines in an existing research environment blindly.
 
 Chemistry: open Molecular laboratory → Measure or Edit geometry. Select atoms; Apply edit changes atom A only. Undo restores the previous model. Optimize / scan opens the Simulation Laboratory with current geometry; RDKit optimization and rigid distance scan require explicit valid chemical topology. A manually modified atom count or schematic bond graph invalidates that topology. For a new molecule, generate a conformer from SMILES. The workflow guidance is an editable draft, not scientific validation. Use the configured single-task handoff only for a supported engine/task.
 
@@ -67,7 +67,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 # Optional: general CIF/POSCAR import and standard-cell/slab transformations
-python -m pip install -r requirements-geometry.txt
+python -m pip install -r requirements/geometry.txt
 # Optional for Materials Project; COD does not require this key.
 read -rs -p 'Materials Project API key: ' MP_API_KEY; echo
 export MP_API_KEY
@@ -80,7 +80,7 @@ For Windows PowerShell:
 py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 # Optional geometry dependency:
-.venv\Scripts\python.exe -m pip install -r requirements-geometry.txt
+.venv\Scripts\python.exe -m pip install -r requirements/geometry.txt
 # Optional: enter your MP key locally, without embedding it in the HTML.
 $secret = Read-Host 'Materials Project API key' -AsSecureString
 $env:MP_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
@@ -120,6 +120,6 @@ Md. Rifat Khandaker — Developer · Computational Materials Scientist. Exact po
 
 ## 6. Rebuild and validation
 
-`python build.py` regenerates the standalone HTML from `source/`. Runtime dependencies are listed separately from optional geometry requirements. Tested gateway versions: Python environment with FastAPI 0.128.2, Uvicorn 0.48.0, httpx 0.28.1, NumPy 2.3.5. Browser tests require Playwright and Chromium (`/usr/bin/chromium` in the build environment). For gateway tests install pytest and run `pytest -q tests/test_gateway.py`. Run `node tests/test_research_model.js`, `node test_v10_models.js`, `node test_workbench_models.js`, `node test_calculation.js`, and `node test_atlas_models.js` for numerical regression. Browser scripts: `python tests/test_browser.py`, `python tests/test_browser_provider.py`. The provider fixture test uses synthetic data only, not public material data. In the restricted build environment native navigation was blocked, so the fixture test bypassed only the protocol guard in its injected test HTML and mocked fetch; shipped HTML remains unchanged.
+`python scripts/build.py` regenerates the standalone HTML from `source/`. Runtime dependencies are listed separately from optional geometry requirements. Tested gateway versions: Python environment with FastAPI 0.128.2, Uvicorn 0.48.0, httpx 0.28.1, NumPy 2.3.5. Browser tests require Playwright and Chromium (`/usr/bin/chromium` in the build environment). For gateway tests install pytest and run `pytest -q tests/test_gateway.py`. Run `node tests/test_research_model.js`, `node test_v10_models.js`, `node test_workbench_models.js`, `node test_calculation.js`, and `node test_atlas_models.js` for numerical regression. Browser scripts: `python tests/test_browser.py`, `python tests/test_browser_provider.py`. The provider fixture test uses synthetic data only, not public material data. In the restricted build environment native navigation was blocked, so the fixture test bypassed only the protocol guard in its injected test HTML and mocked fetch; shipped HTML remains unchanged.
 
 See `release-status.json` for current checks and limitations. The `evidence/` directory contains historical v10.2 reports, not claims of fresh full validation. Live COD failed DNS resolution in the build environment; MP key absent; pymatgen unavailable and dependency installation failed. Full production acceptance is NOT qualified. Native browser persistence, live provider schema behavior and complete historical game regression remain unqualified.

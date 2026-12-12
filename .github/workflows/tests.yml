@@ -16,6 +16,6 @@ jobs:
       - name: Install CPU PyTorch and pinned engines
         run: |
           pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements-deploy.txt pytest
+          pip install -r requirements/deploy.txt pytest
       - name: Backend and public-mode tests
         run: python -m pytest -q tests/test_public_mode.py tests/test_gateway.py tests/test_simulation.py tests/test_dynamics.py tests/test_mlmd.py

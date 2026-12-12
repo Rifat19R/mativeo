@@ -12,7 +12,7 @@ The shipped `index.html` is built by `build.py` from `source/base-v5.html` plus 
 | `source/system.js` | Moves existing controls into a new information architecture without recreating them, so every id, handler and test contract stays valid. Builds the landing page and the provenance labels. |
 | `build.py` | Appends both files last. The build is deterministic. |
 
-Rebuild with `python build.py`. Edit `source/`, never `index.html`.
+Rebuild with `python scripts/build.py`. Edit `source/`, never `index.html`.
 
 ## Changes
 

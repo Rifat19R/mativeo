@@ -10,3 +10,4 @@ mativeo-runs/
 evidence/
 *.pyc
 .DS_Store
+previews/

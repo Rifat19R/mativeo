@@ -28,4 +28,4 @@ with sync_playwright() as pw:
  p.locator('#dynModel').select_option('periodic');p.locator('#dynEngine').select_option('chgnet-md');assert p.locator('#dynMolecularState').is_hidden();assert p.locator('#dynProfile').input_value()=='test-crystal';checks['chgnet_periodic_profile']=True
  p.set_viewport_size({'width':390,'height':844});assert p.locator('#mvMDDialog').evaluate('d=>d.scrollWidth<=d.clientWidth+2');checks['mobile_layout']=True;b.close()
 assert not errors,errors
-checks.update(page_errors=errors,transport='Injected HTML and fixture metadata; no MLIP engine execution',html_sha256=hashlib.sha256((r/'index.html').read_bytes()).hexdigest());(r/'mlmd-browser-validation.json').write_text(json.dumps(checks,indent=2));print(checks)
+checks.update(page_errors=errors,transport='Injected HTML and fixture metadata; no MLIP engine execution',html_sha256=hashlib.sha256((r/'index.html').read_bytes()).hexdigest());(r/'docs'/'validation'/'mlmd-browser-validation.json').write_text(json.dumps(checks,indent=2));print(checks)

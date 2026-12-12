@@ -10,3 +10,4 @@ evidence
 engine-config.local.json
 *.local.json
 tests
+docs

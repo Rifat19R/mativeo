@@ -41,7 +41,7 @@ uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
 ```
 
 ```bash
-uv pip install -r requirements-deploy.txt
+uv pip install -r requirements/deploy.txt
 ```
 
 Download the MACE-MP small model and write the engine config:

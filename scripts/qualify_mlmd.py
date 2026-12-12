@@ -1,10 +1,13 @@
 """Operator-run MLIP-only smoke/force consistency check. No DFT or training."""
-import argparse,json,os,tempfile,sys
+import argparse,json,os,tempfile
+import sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # run from anywhere: python scripts/<name>.py
 import numpy as np
 from simulation.core import validate,availability,config
 from simulation.mlmd import profiles,load_evaluators,run_mlmd
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('request',help='JSON input matching MD gateway request');p.add_argument('--output',default='mlmd-local-qualification.json');a=p.parse_args();out=Path(a.output).resolve();report={'scientific_accuracy':'NOT QUALIFIED — no independent reference labels','DFT_runs':0};code=2
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('request',help='JSON input matching MD gateway request');p.add_argument('--output',default=str(ROOT/'docs'/'validation'/'mlmd-local-qualification.json'));a=p.parse_args();out=Path(a.output).resolve();report={'scientific_accuracy':'NOT QUALIFIED — no independent reference labels','DFT_runs':0};code=2
 try:
  q=validate(json.loads(Path(a.request).read_text()));assert q['engine'] in ('mace-md','chgnet-md'), 'MLIP only';r=availability(q['engine']);report['availability']=r
  if not r['available']:raise RuntimeError('; '.join(r['missing']))

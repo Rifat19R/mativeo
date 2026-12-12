@@ -15,7 +15,7 @@ All other new models are original educational analytical calculations. Formula/g
 
 ## Atlas (v9)
 - MatterViz (Janosh Riebesell et al.), public feature reference and independent design inspiration: https://github.com/janosh/matterviz ; README and element/structure/slab/spectral module layout reviewed in previous turn; repository and README rechecked for Atlas. MIT license applies to upstream code; no upstream code copied in this release.
-- Bowserinator/Periodic-Table-JSON: https://github.com/Bowserinator/Periodic-Table-JSON ; selected numeric fields and electron configurations; CC BY-SA 3.0. Source blob `f3ff22f80731a29e13de119db1c6576941bf8a2e`; see ELEMENT-DATA-LICENSE.md for the modifications and licensing. All 118 element identities checked for sequential Z and shell sums, not full independent property recertification. Ionization conversion uses 96.48533212 kJ/mol per eV.
+- Bowserinator/Periodic-Table-JSON: https://github.com/Bowserinator/Periodic-Table-JSON ; selected numeric fields and electron configurations; CC BY-SA 3.0. Source blob `f3ff22f80731a29e13de119db1c6576941bf8a2e`; see element-data-license.md for the modifications and licensing. All 118 element identities checked for sequential Z and shell sums, not full independent property recertification. Ionization conversion uses 96.48533212 kJ/mol per eV.
 - Ternary hull: independently authored exact finite-mixture enumeration at fixed composition, lower supporting plane detection and coplanar face merging. Chemical potential: independent half-plane polygon clipping after substituting the target ABC formation-free-energy equality. Both examples are synthetic (not Li-O, Li-Co-O or Y-Ti-O-S data).
 - EOS: third-order Birch–Murnaghan energy expression, B in GPa converted to eV/Å³ using 160.21766208 GPa per eV/Å³. No parameter fitting or new DFT.
 
@@ -36,7 +36,7 @@ Molecular preset geometries are explicitly illustrative (water angle 104.52°, i
 
 
 ## v13 engine references
-See ENGINE-SETUP.md, Upstream reference documentation. No third-party engine binaries, models or licensed potentials are redistributed.
+See engine-setup.md, Upstream reference documentation. No third-party engine binaries, models or licensed potentials are redistributed.
 
 
 ## MD update references
